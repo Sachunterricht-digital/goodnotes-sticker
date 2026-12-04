@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token-panel" content="aus">
+<title>Sticker</title>
+<style>
+@font-face{font-family:"Sniglet";src:url("schriften/Sniglet-Regular.woff2") format("woff2");font-display:swap}
+:root{--akzent:#007f98;--zweit:#c98b7e;--tinte:#111111}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#ffffff;color:var(--tinte);font-family:"Sniglet",sans-serif}
+input[name=reiter]{position:absolute;opacity:0;pointer-events:none}
+nav{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:10px;padding:12px 16px;background:#ffffff;border-bottom:2px solid var(--tinte)}
+nav label{padding:7px 22px 8px;border:2px dashed var(--zweit);border-radius:999px;font-size:20px;line-height:1.2;color:var(--akzent);cursor:pointer}
+#r-weihnachten:checked~nav label[for=r-weihnachten],#r-schmuck:checked~nav label[for=r-schmuck]{border:2px solid var(--akzent);background:var(--akzent);color:#ffffff}
+input[name=reiter]:focus-visible~nav label{outline-offset:3px}
+#r-weihnachten:focus-visible~nav label[for=r-weihnachten],#r-schmuck:focus-visible~nav label[for=r-schmuck]{outline:3px solid var(--tinte)}
+main section{display:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:16px;max-width:1100px;margin:0 auto}
+#r-weihnachten:checked~main #weihnachten,#r-schmuck:checked~main #schmuck{display:grid}
+figure{margin:0;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:12px;border:1px solid #cfd6da;border-radius:10px;
+background-color:#ffffff;background-image:linear-gradient(45deg,#e3e9ec 25%,transparent 25%,transparent 75%,#e3e9ec 75%),linear-gradient(45deg,#e3e9ec 25%,transparent 25%,transparent 75%,#e3e9ec 75%);background-size:20px 20px;background-position:0 0,10px 10px}
+figure img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;-webkit-user-drag:element;-webkit-touch-callout:default}
+footer{padding:10px 16px 28px;text-align:center;font-size:14px;color:#4a5765}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<input type="radio" name="reiter" id="r-weihnachten" checked>
+<input type="radio" name="reiter" id="r-schmuck">
+<nav>
+<label for="r-weihnachten">Weihnachten</label>
+<label for="r-schmuck">Schmuckelemente</label>
+</nav>
+<main>
+<section id="weihnachten">
+<figure><img src="bilder/weihnachten/01-weihnachtsmann.png" width="859" height="900" alt="Weihnachtsmann" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/02-kugel.png" width="398" height="536" alt="Christbaumkugel" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/03-tannenbaum.png" width="446" height="587" alt="Tannenbaum" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/04-adventskranz.png" width="544" height="462" alt="Adventskranz" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/05-stern.png" width="430" height="413" alt="Stern" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/06-geschenk.png" width="425" height="474" alt="Geschenk" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/07-kerze.png" width="394" height="479" alt="Kerze" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/08-zuckerstange.png" width="284" height="501" alt="Zuckerstange" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/09-schneeflocke.png" width="424" height="464" alt="Schneeflocke" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/10-glocke.png" width="367" height="454" alt="Glocke" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/11-muetze.png" width="510" height="386" alt="Nikolausmütze" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/12-rentier.png" width="428" height="510" alt="Rentier" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/13-schneemann.png" width="446" height="558" alt="Schneemann" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/14-lebkuchenmann.png" width="436" height="542" alt="Lebkuchenmann" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/15-engel.png" width="480" height="496" alt="Engel" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/16-strumpf.png" width="356" height="486" alt="Weihnachtsstrumpf" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/17-stechpalme.png" width="508" height="432" alt="Stechpalme" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/18-kakao.png" width="394" height="492" alt="Tasse Kakao" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/19-schlitten.png" width="564" height="348" alt="Schlitten" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/20-szene-dorf.jpg" width="988" height="922" alt="Verschneites Dorf" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/21-szene-wohnzimmer.jpg" width="990" height="990" alt="Wohnzimmer mit Tannenbaum" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/22-szene-markt.jpg" width="988" height="910" alt="Weihnachtsmarkt" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/weihnachten/23-szene-winterwald.jpg" width="988" height="924" alt="Schneemann im Winterwald" loading="lazy" draggable="true"></figure>
+</section>
+<section id="schmuck">
+<figure><img src="bilder/schmuck/01-banner-weihnachten.png" width="1496" height="359" alt="Banner Weihnachten" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/02-banner-leer.png" width="1496" height="359" alt="Banner leer" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/03-schmuck.png" width="556" height="133" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/04-schmuck.png" width="748" height="280" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/05-schmuck.png" width="734" height="135" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/06-schmuck.png" width="746" height="176" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/07-schmuck.png" width="619" height="130" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/08-schmuck.png" width="526" height="382" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/09-schmuck.png" width="301" height="290" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/10-schmuck.png" width="720" height="460" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/11-schmuck.png" width="859" height="316" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/12-schmuck.png" width="1210" height="344" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/13-schmuck.png" width="627" height="181" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/14-schmuck.png" width="547" height="171" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/15-schmuck.png" width="517" height="173" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/16-schmuck.png" width="470" height="300" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/17-schmuck.png" width="338" height="338" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/18-schmuck.png" width="363" height="344" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/19-schmuck.png" width="292" height="133" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/20-briefumschlag.png" width="336" height="246" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/21-doodles-sprechblasen-pfeile-01.png" width="456" height="287" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/22-doodles-sprechblasen-pfeile-02.png" width="235" height="214" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/23-doodles-sprechblasen-pfeile-03.png" width="321" height="232" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/24-doodles-sprechblasen-pfeile-04.png" width="400" height="98" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/25-doodles-sprechblasen-pfeile-05.png" width="545" height="186" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/26-doodles-sprechblasen-pfeile-06.png" width="204" height="251" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/27-doodles-sprechblasen-pfeile-07.png" width="446" height="147" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/28-doodles-sprechblasen-pfeile-08.png" width="435" height="250" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/29-doodles-sprechblasen-pfeile-09.png" width="656" height="107" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/30-doodles-sprechblasen-pfeile-10.png" width="331" height="376" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/31-idee-gluehbirne.png" width="147" height="157" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/32-lesezeichen-banner.png" width="257" height="885" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/33-notizblock-rahmen.png" width="890" height="754" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/34-planner-todo-banner-01.png" width="1100" height="334" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/35-planner-todo-banner-02.png" width="1100" height="333" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/36-planner-todo-banner-03.png" width="1100" height="334" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/37-planner-todo-banner-04.png" width="1100" height="348" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/38-planner-todo-banner-05.png" width="1100" height="338" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/39-planner-todo-banner-06.png" width="1100" height="363" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/40-planner-todo-banner-07.png" width="424" height="955" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/41-planner-todo-banner-08.png" width="812" height="1100" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/42-planner-todo-banner-09.png" width="836" height="1100" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/43-planner-todo-banner-10.png" width="809" height="1100" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/44-planner-wochentage-monate-01.png" width="376" height="677" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/45-planner-wochentage-monate-02.png" width="251" height="256" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/46-planner-wochentage-monate-03.png" width="109" height="374" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/47-planner-wochentage-monate-04.png" width="547" height="91" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/48-planner-wochentage-monate-05.png" width="547" height="95" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/49-planner-wochentage-monate-06.png" width="110" height="375" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/50-planner-wochentage-monate-07.png" width="767" height="703" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/schmuck/51-planner-wochentage-monate-08.png" width="548" height="749" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+</section>
+</main>
+<footer>Bilder: <a href="https://pixabay.com/de/">Pixabay</a> · KI-generiert mit Gemini</footer>
+</body>
+</html>
