@@ -16,6 +16,18 @@ u4  46  achtung frage idee merke nachdenken lupe stopp ziel schluessel
 u5a 55  smiley-gut smiley-mittel smiley-schlecht daumen-hoch daumen-runter ampel medaille pokal applaus
 u5b 64  hausaufgabe uhr sanduhr heft buch tablet schultasche kalender pause
 
+FÄCHERBÖGEN vom 05.12.2026 (Ordner, Startnummer, Motive):
+f-mathe      mathe 1           geodreieck zirkel abakus zahlenstrahl muenzen waage formen massband bruch
+f-deutsch    deutsch 1         abc fueller feder brief brille buecher zeitung schriftrolle mikrofon
+f-sach       sachunterricht 1  globus keimling wetter wassertropfen schmetterling magnet thermometer fahrrad kompass
+f-sach2      sachunterricht 10 baum blatt vogel marienkaefer batterie landkarte zahn erste-hilfe giesskanne
+f-ethik      ethik 1           herz haendedruck taube dialog regenbogen puzzle herz-in-haenden pflaster zusammenhalt
+f-religion   religion 1        kreuz bibel kerze kirche fisch kelch-brot beten davidstern halbmond
+f-religion2  religion 10       arche buch-offen glocke schaf aehre-trauben leuchter moschee krone palmzweig (ohne Stanzlinie, mit neu_stanzen() nachgearbeitet)
+f-kunst      kunst 1           palette malkasten wasserglas buntstifte wachsmalkreiden staffelei farbtube bilderrahmen farbkleckse
+f-musik      musik 1           violinschluessel trommel gitarre blockfloete glockenspiel triangel klavier rasseln kopfhoerer (5 und 9 mit neu_stanzen())
+Neue Motive brauchen einen Eintrag in daten.py (META), sonst fehlen Titel und Stichwörter. bauen.py meldet das.
+
 SCHNEIDEN:
 python3 werkzeug/schneiden.py roh/u1a.jpeg unterricht 1 3 lesen schreiben ...
 Motiv mit offener Stanzlinie (war nur 03-hoeren): nachstanzen() aus schneiden.py

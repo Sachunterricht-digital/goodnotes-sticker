@@ -78,3 +78,31 @@ def nachstanzen(pfad, rand=14):
     rgb = np.where(bleibt[..., None], a[..., :3], 255); rgb[linie] = (70, 72, 76)
     al = np.array(Image.fromarray(np.where(neu, 255, 0).astype('uint8'), 'L').filter(ImageFilter.GaussianBlur(0.8)))
     o = Image.fromarray(np.dstack([rgb, al]).astype('uint8'), 'RGBA'); o = o.crop(o.getbbox()); o.save(pfad, optimize=True); print('nachgestanzt', pfad, o.size)
+
+
+def neu_stanzen(pfad, rand=14):
+    """Für Motive ohne brauchbare Stanzlinie (Schatten statt Linie oder offene Linie):
+    hellgraue Schatten und dünne Linienreste entfernen, dann einen neuen weißen Rand mit Linie legen."""
+    a = np.array(Image.open(pfad).convert('RGBA')).astype(int)
+    a = np.pad(a, ((rand + 6,) * 2, (rand + 6,) * 2, (0, 0)))
+    rgb = a[..., :3]; op = a[..., 3] > 128
+    hell = rgb.min(axis=2); satt = rgb.max(axis=2) - hell
+    schatten = op & (satt < 22) & (hell > 150) & (hell < 236)
+    farbe = op & (hell < 236) & ~schatten
+    lab, n = ndimage.label(ndimage.binary_dilation(farbe, iterations=1))
+    obj = ndimage.find_objects(lab); fl = ndimage.sum(farbe, lab, range(1, n + 1)); haupt = int(np.argmax(fl)) + 1
+    bleibt = np.zeros_like(farbe)
+    for i in range(1, n + 1):
+        m = (lab == i) & farbe
+        if not m.any(): continue
+        s = obj[i - 1]; kasten = (s[0].stop - s[0].start) * (s[1].stop - s[1].start)
+        linienrest = i != haupt and satt[m].mean() < 25 and hell[m].mean() < 130 and fl[i - 1] / kasten < 0.15
+        if fl[i - 1] >= 12 and not linienrest: bleibt |= m
+    neu = ndimage.binary_fill_holes(ndimage.binary_dilation(bleibt, iterations=rand))
+    innen = ndimage.binary_fill_holes(bleibt)
+    linie = neu & ~ndimage.binary_erosion(neu, iterations=2)
+    aus = np.where((innen & op & ~schatten)[..., None], rgb, 255); aus[linie] = (70, 72, 76)
+    al = np.array(Image.fromarray(np.where(neu, 255, 0).astype('uint8'), 'L').filter(ImageFilter.GaussianBlur(0.8)))
+    o = Image.fromarray(np.dstack([aus, al]).astype('uint8'), 'RGBA'); o = o.crop(o.getbbox())
+    o = o.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+    o.save(pfad, optimize=True); print('neu gestanzt', pfad, o.size)

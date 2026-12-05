@@ -1,0 +1,40 @@
+Offene Gemini-Bögen (Limit am 05.12.2026 um 09:22 erreicht, Reset laut Gemini 13:36 Uhr).
+Rahmenprompt aus prompts.txt nehmen, nur die Panels tauschen. Ein frischer Chat je Bogen.
+Download einzeln aus ~/Downloads abholen (Zeit und Größe prüfen, mv -n), Ziel roh/<datei>.jpeg.
+Erledigte Bögen hier streichen.
+
+f-kunst2   Kunst
+ a paint roller | a color wheel with six muted segments | an origami paper crane | a ball of wool with a loose thread |
+ a roll of adhesive tape | a pencil sharpener with a curl of shavings | a spiral-bound sketch pad with a blank page |
+ a handmade clay vase | a rubber stamp next to an ink pad
+ Namen: farbroller farbkreis origami wolle klebeband spitzer zeichenblock tonvase stempel
+
+f-musik2   Musik
+ a trumpet | a violin with its bow | a tambourine | a metronome | a music stand holding a sheet with plain staff lines |
+ a pair of cymbals | two wooden rhythm sticks | a strap with jingle bells | a short strip of five staff lines with three notes
+ Namen: trompete geige tamburin metronom notenstaender becken klanghoelzer schellen notenzeile
+
+j-winter2  Winter (Neujahr und Schnee)
+ a small firework rocket | a pair of mittens | a knitted hat with pompom | a pair of ice skates | a snow globe |
+ an igloo | a penguin with a simple friendly face | a knitted scarf | a four-leaf clover
+ Namen: rakete handschuhe wollmuetze schlittschuhe schneekugel iglu pinguin schal kleeblatt
+
+j-fruehling  Frühling
+ a tulip | a painted Easter egg | a rabbit with a simple friendly face | a chick with a simple friendly face | an umbrella |
+ a rain cloud with drops | a bee with one simple eye | a bird nest with three eggs | a cherry blossom twig
+ Namen: tulpe osterei hase kueken regenschirm regenwolke biene nest bluetenzweig
+
+j-herbst   Herbst
+ a maple leaf | an acorn | a chestnut in its open husk | a pumpkin | a mushroom | a kite with a tail |
+ a hedgehog with a simple friendly face | a pair of rubber boots | a paper lantern on a stick
+ Namen: ahornblatt eichel kastanie kuerbis pilz drachen igel gummistiefel laterne
+
+j-sommer   Sommer (ergänzt die alten Pixabay-Motive)
+ a sun | an ice cream cone | a pair of sunglasses | a beach ball | a slice of watermelon | a pair of flip-flops |
+ a sandcastle with a small flag | a swim ring | a seashell
+ Namen: sonne eis sonnenbrille wasserball melone flipflops sandburg schwimmring muschel
+
+f-ethik2   Ethik
+ an ear listening (already exists, skip) -> a lit lantern | a tree with deep roots | a signpost with two blank arrows |
+ a bridge | a mirror | a balance scale of justice | a small gift | a watering can watering a heart-shaped plant | a peace sign
+ Namen: laterne-licht wurzelbaum wegweiser bruecke spiegel gerechtigkeit geschenk wachsen frieden
