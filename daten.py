@@ -4,7 +4,7 @@
 KATEGORIEN = [
  ('winter', 'Winter', 'Jahreszeiten'), ('fruehling', 'Frühling', 'Jahreszeiten'), ('sommer', 'Sommer', 'Jahreszeiten'), ('herbst', 'Herbst', 'Jahreszeiten'),
  ('mathe', 'Mathe', 'Fächer'), ('deutsch', 'Deutsch', 'Fächer'), ('sachunterricht', 'Sachunterricht', 'Fächer'), ('ethik', 'Ethik', 'Fächer'),
- ('religion', 'Religion', 'Fächer'), ('kunst', 'Kunst', 'Fächer'), ('musik', 'Musik', 'Fächer'),
+ ('religion', 'Religion', 'Fächer'), ('kunst', 'Kunst', 'Fächer'), ('musik', 'Musik', 'Fächer'), ('sport', 'Sport', 'Fächer'),
  ('allgemein', 'Allgemein', 'Mehr'), ('schmuck', 'Schmuckelemente', 'Mehr'), ('design', 'Designelemente', 'Mehr')]
 
 # Motive, die zusätzlich in einem weiteren Reiter erscheinen (Ordner/Name ohne Nummer)
@@ -17,12 +17,24 @@ ZUSATZ = {
            'allgemein/smiley-gut', 'allgemein/smiley-mittel', 'allgemein/smiley-schlecht', 'allgemein/stopp'],
  'religion': ['ethik/taube', 'ethik/herz', 'ethik/herz-in-haenden', 'winter/engel', 'winter/stern', 'winter/adventskranz'],
  'kunst': ['allgemein/malen', 'allgemein/schneiden', 'allgemein/kleben', 'allgemein/radieren', 'allgemein/messen', 'allgemein/markieren'],
+ 'sport': ['allgemein/medaille', 'allgemein/pokal', 'allgemein/applaus', 'allgemein/sanduhr', 'sachunterricht/fahrrad'],
  'musik': ['allgemein/singen', 'allgemein/hoeren', 'allgemein/lautstaerke', 'allgemein/applaus', 'allgemein/leise', 'deutsch/mikrofon'],
 }
 
 # Zwischenüberschriften: erste Bildnummer der Gruppe
-GRUPPEN = {'winter': {90: 'Bilder mit Rahmen'},
+GRUPPEN = {'winter': {90: 'Bilder mit Rahmen'}, 'sommer': {41: 'Bilder mit Hintergrund'},
            'allgemein': {1: 'Arbeitsaufträge', 19: 'Sozialform und Lautstärke', 28: 'Zahlen und Ordnung', 46: 'Signale', 55: 'Rückmeldung', 64: 'Organisation'}}
+
+# Feste Abschnitte eines Reiters: (Überschrift, Motive als Ordner/Name). Fehlende Motive werden übersprungen,
+# alles Übrige des Reiters landet unter "Weiteres". Ansage Thomas 05.12.2026: Sachunterricht in Themen, je um die 10.
+ABSCHNITTE = {'sachunterricht': [
+ ('Natur', ['sachunterricht/' + n for n in 'baum blatt keimling wetter wassertropfen giesskanne blume sonnenblume tanne berg teich mond lagerfeuer steine wolke'.split()]),
+ ('Tiere', ['sachunterricht/' + n for n in 'schmetterling vogel marienkaefer katze hund goldfisch frosch schnecke eichhoernchen kuh pferd eule'.split()]),
+ ('Familie', ['sachunterricht/' + n for n in 'familie grosseltern baby eltern-kind wohnhaus stammbaum esstisch bett geburtstagskuchen'.split()]),
+ ('Essen', ['sachunterricht/' + n for n in 'brot kaese karotte banane milch ei teller tomate brotdose'.split()] + ['allgemein/pause']),
+ ('Medien', ['sachunterricht/' + n for n in 'smartphone laptop fernseher radio fotoapparat controller wlan abspielen email'.split()] + ['allgemein/tablet', 'deutsch/zeitung', 'musik/kopfhoerer']),
+ ('Technik', ['sachunterricht/' + n for n in 'magnet batterie thermometer fahrrad zahnraeder hammer schraubenzieher schraubenschluessel stecker roboter windrad taschenlampe spielzeugauto'.split()]),
+]}
 
 # Name: (Titel, Stichwörter für die Suche)
 META = {
@@ -117,6 +129,57 @@ META = {
  'ecke': ('Ecke', 'viertelkreis fläche'), 'ring': ('Ring', 'kreis rahmen'), 'punkte': ('Punkte', 'raster muster'),
  'verlauf-kreis': ('Verlauf rund', 'farbverlauf weich'), 'verlauf-band': ('Verlauf Band', 'farbverlauf weich'),
 }
+# Vorgemerkt für die noch offenen Gemini-Bögen (werkzeug/offen.txt)
+META.update({
+ # Sport
+ 'fussball': ('Fußball', 'ball spielen sport'), 'basketball': ('Basketball', 'ball korb sport'), 'springseil': ('Springseil', 'seil springen seilspringen'),
+ 'turnschuhe': ('Turnschuhe', 'schuhe sportschuhe'), 'pfeife': ('Pfeife', 'trillerpfeife schiedsrichter signal'), 'stoppuhr': ('Stoppuhr', 'zeit messen uhr'),
+ 'reifen': ('Reifen', 'hula hoop gymnastik'), 'federball': ('Federball', 'badminton schläger'), 'trinkflasche': ('Trinkflasche', 'trinken flasche wasser'),
+ 'schwimmbrille': ('Schwimmbrille', 'schwimmen brille'), 'huetchen': ('Hütchen', 'kegel markierung parcours'), 'sporttasche': ('Sporttasche', 'turnbeutel tasche'),
+ 'tischtennis': ('Tischtennis', 'schläger ball'), 'trikot': ('Trikot', 'sportkleidung shirt'), 'turnmatte': ('Turnmatte', 'matte turnen'),
+ 'tor': ('Tor', 'fußball netz'), 'frisbee': ('Frisbee', 'wurfscheibe werfen'), 'fahrradhelm': ('Fahrradhelm', 'helm rad sicherheit'),
+ # Sachunterricht: Natur, Tiere, Familie, Essen, Medien, Technik
+ 'blume': ('Blume', 'blüte wiese pflanze'), 'sonnenblume': ('Sonnenblume', 'blume pflanze sommer'), 'tanne': ('Tanne', 'nadelbaum wald baum'),
+ 'berg': ('Berg', 'gebirge alpen gipfel'), 'teich': ('Teich', 'wasser see schilf'), 'mond': ('Mond und Sterne', 'nacht himmel'),
+ 'lagerfeuer': ('Lagerfeuer', 'feuer flamme'), 'steine': ('Steine', 'stein gestein'), 'wolke': ('Wolke', 'wetter himmel'),
+ 'katze': ('Katze', 'haustier tier'), 'hund': ('Hund', 'haustier tier'), 'goldfisch': ('Fisch', 'haustier tier wasser'), 'frosch': ('Frosch', 'tier teich amphibie'),
+ 'schnecke': ('Schnecke', 'tier garten'), 'eichhoernchen': ('Eichhörnchen', 'tier wald'), 'kuh': ('Kuh', 'tier bauernhof'), 'pferd': ('Pferd', 'tier bauernhof'),
+ 'eule': ('Eule', 'vogel tier wald nacht'),
+ 'familie': ('Familie', 'eltern kinder zusammenleben'), 'grosseltern': ('Großeltern', 'oma opa familie'), 'baby': ('Baby', 'kind familie geschwister'),
+ 'eltern-kind': ('Eltern und Kind', 'mutter vater familie hand'), 'wohnhaus': ('Wohnhaus', 'haus zuhause wohnen'), 'stammbaum': ('Stammbaum', 'familie verwandte'),
+ 'esstisch': ('Esstisch', 'tisch stühle essen familie'), 'bett': ('Bett', 'schlafen zimmer'), 'geburtstagskuchen': ('Geburtstagskuchen', 'kuchen feier geburtstag'),
+ 'brot': ('Brot', 'essen getreide frühstück'), 'kaese': ('Käse', 'essen milchprodukt'), 'karotte': ('Karotte', 'möhre gemüse essen'), 'banane': ('Banane', 'obst essen'),
+ 'milch': ('Milch', 'trinken glas'), 'ei': ('Ei', 'essen frühstück'), 'teller': ('Teller mit Besteck', 'essen mahlzeit gabel messer'), 'tomate': ('Tomate', 'gemüse essen'),
+ 'brotdose': ('Brotdose', 'pausenbrot pause frühstück'),
+ 'smartphone': ('Smartphone', 'handy telefon medien'), 'laptop': ('Laptop', 'computer medien'), 'fernseher': ('Fernseher', 'tv medien'), 'radio': ('Radio', 'hören medien'),
+ 'fotoapparat': ('Fotoapparat', 'kamera foto medien'), 'controller': ('Spielcontroller', 'spielen konsole medien'), 'wlan': ('WLAN', 'internet funk netz'),
+ 'abspielen': ('Abspielen', 'video play film'), 'email': ('E-Mail', 'nachricht post internet'),
+ 'zahnraeder': ('Zahnräder', 'getriebe technik'), 'hammer': ('Hammer', 'werkzeug bauen'), 'schraubenzieher': ('Schraubenzieher', 'werkzeug schraube'),
+ 'schraubenschluessel': ('Schraubenschlüssel', 'werkzeug'), 'stecker': ('Stecker', 'strom steckdose'), 'roboter': ('Roboter', 'technik programmieren'),
+ 'windrad': ('Windrad', 'energie wind strom'), 'taschenlampe': ('Taschenlampe', 'licht strom'), 'spielzeugauto': ('Spielzeugauto', 'auto fahrzeug rad'),
+ # Kunst und Musik, zweite Bögen
+ 'farbroller': ('Farbroller', 'walze malen'), 'farbkreis': ('Farbkreis', 'farben mischen'), 'origami': ('Origami', 'falten papier kranich'), 'wolle': ('Wolle', 'garn stricken textil'),
+ 'klebeband': ('Klebeband', 'kleben tesa'), 'spitzer': ('Spitzer', 'anspitzen stift'), 'zeichenblock': ('Zeichenblock', 'block papier zeichnen'), 'tonvase': ('Tonvase', 'ton töpfern vase'),
+ 'stempel': ('Stempel', 'drucken stempelkissen'),
+ 'trompete': ('Trompete', 'instrument blasen'), 'geige': ('Geige', 'violine instrument streichen'), 'tamburin': ('Tamburin', 'schellen instrument rhythmus'),
+ 'metronom': ('Metronom', 'takt tempo'), 'notenstaender': ('Notenständer', 'noten ständer'), 'becken': ('Becken', 'instrument schlagen'),
+ 'klanghoelzer': ('Klanghölzer', 'claves rhythmus instrument'), 'schellen': ('Schellen', 'glöckchen rhythmus instrument'), 'notenzeile': ('Notenzeile', 'noten linien melodie'),
+ # Jahreszeiten
+ 'rakete': ('Rakete', 'silvester neujahr feuerwerk'), 'handschuhe': ('Handschuhe', 'fäustlinge winter kalt'), 'wollmuetze': ('Wollmütze', 'mütze winter kalt'),
+ 'schlittschuhe': ('Schlittschuhe', 'eislaufen winter'), 'schneekugel': ('Schneekugel', 'kugel winter'), 'iglu': ('Iglu', 'schnee eis winter'),
+ 'pinguin': ('Pinguin', 'tier eis winter'), 'schal': ('Schal', 'winter kalt'), 'kleeblatt': ('Kleeblatt', 'glück neujahr'),
+ 'tulpe': ('Tulpe', 'blume frühling'), 'osterei': ('Osterei', 'ostern ei frühling'), 'hase': ('Hase', 'osterhase ostern tier frühling'), 'kueken': ('Küken', 'ostern tier frühling'),
+ 'regenschirm': ('Regenschirm', 'schirm regen wetter'), 'regenwolke': ('Regenwolke', 'regen wolke wetter'), 'biene': ('Biene', 'insekt tier frühling'),
+ 'nest': ('Vogelnest', 'eier vogel frühling'), 'bluetenzweig': ('Blütenzweig', 'kirschblüte frühling zweig'),
+ 'ahornblatt': ('Ahornblatt', 'blatt laub herbst'), 'eichel': ('Eichel', 'herbst wald frucht'), 'kastanie': ('Kastanie', 'herbst frucht'), 'kuerbis': ('Kürbis', 'herbst halloween gemüse'),
+ 'pilz': ('Pilz', 'herbst wald'), 'drachen': ('Drachen', 'herbst wind steigen'), 'igel': ('Igel', 'tier herbst'), 'gummistiefel': ('Gummistiefel', 'stiefel regen herbst'),
+ 'laterne': ('Laterne', 'sankt martin licht herbst'),
+ 'flipflops': ('Flipflops', 'sandalen strand sommer'), 'sandburg': ('Sandburg', 'strand sand sommer'),
+ # Ethik, zweiter Bogen
+ 'wurzelbaum': ('Baum mit Wurzeln', 'herkunft halt wachsen'), 'wegweiser': ('Wegweiser', 'entscheidung richtung weg'), 'bruecke': ('Brücke', 'verbinden verständigung'),
+ 'spiegel': ('Spiegel', 'ich selbst'), 'gerechtigkeit': ('Waage der Gerechtigkeit', 'gerecht fair regeln'), 'frieden': ('Friedenszeichen', 'frieden peace'),
+ 'leuchtturm': ('Leuchtturm', 'orientierung licht werte'), 'welt-herz': ('Welt mit Herz', 'erde verantwortung gemeinschaft'), 'schutzschirm': ('Schutzschirm', 'schutz geborgenheit schirm'),
+})
 META.update({f'zahl-{i}': (f'Zahl {i}', 'nummer aufgabe') for i in range(1, 10)})
 
 # Farben der Designelemente: Schlüssel, Name, Farbwert des Knopfs

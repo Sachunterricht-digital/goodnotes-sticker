@@ -2,7 +2,7 @@
 """Baut index.html aus den Ordnern in bilder/ und den Angaben in daten.py."""
 import glob, os, re, html, json
 from PIL import Image
-from daten import KATEGORIEN, ZUSATZ, GRUPPEN, META, FARBEN, WORTTEILE
+from daten import KATEGORIEN, ZUSATZ, GRUPPEN, META, FARBEN, WORTTEILE, ABSCHNITTE
 
 def meta(name):
     return META.get(name) or META.get(re.sub(r'-\d+$', '', name)) or (name.replace('-', ' ').capitalize(), '')
@@ -27,7 +27,18 @@ for k, titel, gruppe in KATEGORIEN:
 for k, liste in ZUSATZ.items():
     ziel = next(x for x in K if x['k'] == k)
     for n in liste:
+        if n not in NAME: continue                      # Motiv kommt erst mit einem späteren Bogen
         bid = NAME[n]; ziel['ids'].append(bid); B[bid]['c'].append(k)
+for k, teile in ABSCHNITTE.items():                     # feste Abschnitte, der Rest wandert unter "Weiteres"
+    ziel = next(x for x in K if x['k'] == k); neu, drin = [], set()
+    for titel, namen in teile:
+        da = [NAME[n] for n in namen if n in NAME and NAME[n] not in drin]
+        if not da: continue
+        neu.append('#' + titel); neu += da; drin.update(da)
+        for bid in da:
+            if k not in B[bid]['c']: B[bid]['c'].append(k)
+    rest = [i for i in ziel['ids'] if i[0] != '#' and i not in drin]
+    ziel['ids'] = neu + (['#Weiteres'] + rest if rest else [])
 K = [x for x in K if x['ids']]
 ALLE = list(B)
 vorschlaege = sorted({b['t'] for b in B.values()} | {x['t'] for x in K}, key=str.lower)
