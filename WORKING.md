@@ -2,7 +2,8 @@ Sticker-Galerie für die GoodNotes-SchiLf. Reiter für Jahreszeiten, Fächer, Al
 
 ==**Stand 05.12.2026, Umbau nach den Ansagen von Thomas**==
 
-- ==**Fertig, lokal (05.12., 18:50 Uhr):**== 399 Motive in fünfzehn Reitern, davon 135 neu und noch nicht gepusht. Jahreszeiten (Winter 32, Frühling 9, Sommer 9 neue plus 25 alte Pixabay-Bilder, Herbst 9), Fächer (Mathe, Deutsch, Sachunterricht 83, Ethik 28, Religion, Kunst 24, Musik 24, Sport 23), Mehr (Allgemein, Schmuckelemente, Designelemente)
+- ==**Seitennavigation, lokal (05.12. abends):**== Kategorien links als Liste mit Anzahl und Abschnitten zum Anspringen, unter 900 px als Menü zum Aufklappen. Noch nicht gepusht, wartet auf Thomas' „push“. Danach `galerie.jpg` und das Wort „Reiter“ im Drehbuch nachziehen
+- **Live (05.12., 22:45 Uhr):** 399 Motive in fünfzehn Kategorien, zweite Runde gepusht (a11e053). Jahreszeiten (Winter 32, Frühling 9, Sommer 9 neue plus 25 alte Pixabay-Bilder, Herbst 9), Fächer (Mathe, Deutsch, Sachunterricht 83, Ethik 28, Religion, Kunst 24, Musik 24, Sport 23), Mehr (Allgemein, Schmuckelemente, Designelemente)
 - **Suche:** Feld oben mit Vorschlägen, prüft Wortanfänge in Titel und Stichwörtern (`daten.py`, `META` und `WORTTEILE`)
 - **Favoriten:** Stern an jeder Kachel, Bereich „Meine Favoriten“, gespeichert im Browser (`localStorage`), kein Login
 - **Designelemente:** zwölf blasse Bildanker nach dem Designkatalog (Abschnitt A), sechs Farben per Klick, gezeichnet von `werkzeug/design.py`
@@ -11,7 +12,7 @@ Sticker-Galerie für die GoodNotes-SchiLf. Reiter für Jahreszeiten, Fächer, Al
 - **Sachunterricht:** feste Abschnitte über `ABSCHNITTE` in `daten.py`, der Rest steht unter „Weiteres“
 - **Offen, Thomas:** Ziehen am iPad testen
 - **Eduki:** Angebot und Nachtrag zum neuen Stand gingen an die Session „Eduki“
-- **Live seit 05.12.:** Umbau gepusht (1484cfa), 264 Motive, Drehbuch-Board nachgezogen (Version 4). Die zweite Runde mit 135 Motiven wartet auf Thomas' „push“, danach Zahlen im Drehbuch nachziehen
+- **Live seit 05.12.:** Umbau gepusht (1484cfa), 264 Motive, Drehbuch-Board nachgezogen (Version 4). Zweite Runde am Abend nachgepusht, Drehbuch auf 399 nachgezogen (Version 5)
 
 - **Live:** https://sachunterricht-digital.github.io/goodnotes-sticker/
 - **Bauen:** `python3 bauen.py` schreibt `index.html` aus allen Ordnern in `bilder/`, Reihenfolge nach Dateiname. Reiter, Titel, Stichwörter und Zwischenüberschriften stehen in `daten.py`

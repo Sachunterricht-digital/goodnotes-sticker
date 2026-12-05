@@ -47,8 +47,9 @@ def js(o): return json.dumps(o, ensure_ascii=False, separators=(',', ':')).repla
 
 leiste, letzte = [], None
 for x in K:
-    if x['g'] != letzte: leiste.append(f'<span class="gruppe">{html.escape(x["g"])}</span>'); letzte = x['g']
-    leiste.append(f'<button type="button" data-k="{x["k"]}">{html.escape(x["t"])}</button>')
+    if x['g'] != letzte: leiste.append(f'<p class="gruppe">{html.escape(x["g"])}</p>'); letzte = x['g']
+    zahl = len([i for i in x['ids'] if i[0] != '#'])
+    leiste.append(f'<button type="button" data-k="{x["k"]}"><span>{html.escape(x["t"])}</span><i>{zahl}</i></button>')
 farbknoepfe = '\n'.join(f'<button type="button" data-f="{f}" style="background:{wert}" aria-label="{html.escape(n)}" title="{html.escape(n)}"></button>' for f, n, wert in FARBEN)
 
 SEITE = r'''<!doctype html>
@@ -60,26 +61,34 @@ SEITE = r'''<!doctype html>
 <title>Sticker</title>
 <style>
 @font-face{font-family:"Sniglet";src:url("schriften/Sniglet-Regular.woff2") format("woff2");font-display:swap}
-:root{--akzent:#007f98;--zweit:#c98b7e;--tinte:#111111;--grau:#4a5765}
+:root{--akzent:#007f98;--zweit:#c98b7e;--tinte:#111111;--grau:#4a5765;--kopf:60px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#ffffff;color:var(--tinte);font-family:"Sniglet",sans-serif}
 button,input{font:inherit}
-header{position:sticky;top:0;z-index:2;padding:10px 16px;background:#ffffff;border-bottom:2px solid var(--tinte)}
-.zeile,nav{max-width:1100px;margin:0 auto}
-.zeile{display:flex;gap:10px}
+header{position:sticky;top:0;z-index:4;padding:10px 16px;background:#ffffff;border-bottom:2px solid var(--tinte)}
+.zeile{max-width:1320px;margin:0 auto;display:flex;gap:10px}
 #q{flex:1;min-width:0;padding:7px 16px 8px;border:2px solid var(--akzent);border-radius:999px;font-size:18px;color:var(--tinte);background:#ffffff;-webkit-appearance:none;appearance:none}
 #q::placeholder{color:#8893a0}
 #favknopf{display:flex;align-items:center;gap:7px;padding:6px 16px 7px 12px;border:2px dashed var(--zweit);border-radius:999px;background:#ffffff;color:var(--akzent);font-size:18px;cursor:pointer;white-space:nowrap}
 #favknopf svg{width:20px;height:20px;fill:#cb9d51;stroke:#a67c2e;stroke-width:1.6;stroke-linejoin:round}
 #favknopf[aria-pressed=true]{border:2px solid var(--akzent);background:var(--akzent);color:#ffffff}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:9px}
-nav .gruppe{font-size:13px;color:var(--grau);margin-left:10px}
-nav .gruppe:first-child{margin-left:0}
-nav button{padding:4px 14px 5px;border:2px dashed var(--zweit);border-radius:999px;background:#ffffff;color:var(--akzent);font-size:17px;line-height:1.2;cursor:pointer;white-space:nowrap}
-nav button[aria-current=true]{border:2px solid var(--akzent);background:var(--akzent);color:#ffffff}
+#menue,.navkopf,#schleier{display:none}
+.rahmen{max-width:1352px;margin:0 auto;display:flex;align-items:flex-start}
+#kat{flex:0 0 236px;position:sticky;top:var(--kopf);height:calc(100vh - var(--kopf));height:calc(100dvh - var(--kopf));overflow-y:auto;padding:12px 12px 24px 16px;border-right:2px dotted var(--zweit);background:#ffffff}
+#kat .gruppe{margin:16px 0 4px 12px;font-size:13px;line-height:1.2;color:var(--grau)}
+#kat .gruppe:first-of-type{margin-top:2px}
+#kat button[data-k],#kat .unter button{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;margin:0;border:0;background:none;text-align:left;cursor:pointer;line-height:1.2}
+#kat button[data-k]{padding:7px 12px 8px;border-radius:10px;color:var(--akzent);font-size:17px}
+#kat button[data-k] i{font-style:normal;font-size:13px;color:var(--grau)}
+#kat button[data-k]:hover{background:#eaf4f6}
+#kat button[aria-current=true],#kat button[aria-current=true]:hover{background:var(--akzent);color:#ffffff}
+#kat button[aria-current=true] i{color:#ffffff}
+#kat .unter{margin:3px 0 8px 16px;padding-left:6px;border-left:2px dotted var(--zweit)}
+#kat .unter button{padding:5px 8px 6px;border-radius:8px;color:var(--grau);font-size:15px}
+#kat .unter button:hover{background:#eaf4f6;color:var(--akzent)}
 button:focus-visible,#q:focus-visible{outline:3px solid var(--tinte);outline-offset:2px}
-main{max-width:1100px;margin:0 auto;padding:14px 16px 8px}
+main{flex:1;min-width:0;padding:14px 16px 8px 22px}
 #titel{margin:2px 0 12px;font-weight:400;font-size:24px;line-height:1.2;color:var(--akzent)}
 #farben{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:16px;color:var(--grau)}
 #farben[hidden],#leer[hidden]{display:none}
@@ -88,6 +97,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 16px 8px}
 #raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 h2{grid-column:1/-1;justify-self:start;margin:10px 0 0;padding:0 14px 3px 0;border-bottom:2px dotted var(--zweit);font-weight:400;font-size:20px;line-height:1.2;color:var(--zweit)}
 h2:first-child{margin-top:0}
+h2{scroll-margin-top:calc(var(--kopf) + 12px)}
 figure{position:relative;margin:0;min-width:0;display:flex;flex-direction:column;gap:4px}
 .bild{position:relative;aspect-ratio:1/1;border:1px solid #cfd6da;border-radius:10px;
 background-color:#ffffff;background-image:linear-gradient(45deg,#e3e9ec 25%,transparent 25%,transparent 75%,#e3e9ec 75%),linear-gradient(45deg,#e3e9ec 25%,transparent 25%,transparent 75%,#e3e9ec 75%);background-size:20px 20px;background-position:0 0,10px 10px}
@@ -99,15 +109,30 @@ figcaption{font-size:13px;line-height:1.25;text-align:center;color:var(--grau);o
 #leer{margin:6px 0 20px;font-size:17px;color:var(--grau)}
 footer{padding:14px 16px 28px;text-align:center;font-size:14px;color:var(--grau)}
 footer a{color:inherit}
+@media (max-width:899px){
+#menue{display:flex;align-items:center;gap:10px;width:100%;max-width:1320px;margin:8px auto 0;padding:6px 14px 7px;border:2px dashed var(--zweit);border-radius:999px;background:#ffffff;color:var(--akzent);font-size:17px;line-height:1.2;text-align:left;cursor:pointer}
+#menue svg{flex-shrink:0;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#menue #menuewort{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rahmen{display:block}
+#kat{position:fixed;z-index:6;top:0;left:0;bottom:0;width:min(310px,86vw);height:auto;padding:10px 12px 28px;border-right:2px solid var(--tinte);transform:translateX(-102%);visibility:hidden;transition:transform .18s ease,visibility .18s}
+body.offen{overflow:hidden}
+body.offen #kat{transform:none;visibility:visible}
+#schleier{display:block;position:fixed;z-index:5;top:0;right:0;bottom:0;left:0;background:rgba(17,17,17,.38);opacity:0;pointer-events:none;transition:opacity .18s}
+body.offen #schleier{opacity:1;pointer-events:auto}
+.navkopf{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px 12px;font-size:20px;color:var(--tinte)}
+#zu{width:42px;height:42px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--tinte);cursor:pointer}
+#zu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#kat button[data-k]{padding:9px 12px 10px}
+#kat .unter button{padding:7px 8px 8px}
+main{padding:12px 16px 6px}
+}
+@media (prefers-reduced-motion:reduce){#kat,#schleier{transition:none}}
 @media (max-width:700px){
 header{padding:8px 10px}
 #q{font-size:16px;padding:6px 14px 7px}
 #favknopf{padding:5px 12px 6px 10px;font-size:16px}
 #favknopf .wort{display:none}
-nav{flex-wrap:nowrap;overflow-x:auto;margin:8px -10px 0;padding:0 10px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-nav::-webkit-scrollbar{display:none}
-nav button{flex-shrink:0;font-size:15px;padding:4px 12px 5px}
-nav .gruppe{flex-shrink:0;font-size:12px}
+#menue{font-size:16px;padding:5px 12px 6px}
 main{padding:12px 10px 6px}
 #titel{font-size:21px}
 #raster{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
@@ -124,10 +149,14 @@ figcaption{font-size:12px}
 <datalist id="vorschlaege">@@VORSCHLAEGE@@</datalist>
 <button id="favknopf" type="button" aria-pressed="false">@@STERN@@<span class="wort">Meine Favoriten</span><span id="favzahl"></span></button>
 </div>
+<button id="menue" type="button" aria-expanded="false" aria-controls="kat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span id="menuewort">Kategorien</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
+</header>
+<div id="schleier"></div>
+<div class="rahmen">
 <nav id="kat" aria-label="Kategorien">
+<div class="navkopf"><span>Kategorien</span><button id="zu" type="button" aria-label="Menü schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 @@LEISTE@@
 </nav>
-</header>
 <main>
 <h1 id="titel"></h1>
 <div id="farben" hidden><span>Farbe</span>
@@ -137,6 +166,7 @@ figcaption{font-size:12px}
 <div id="raster"></div>
 <noscript><p>Diese Seite braucht JavaScript, um die Sticker zu zeigen.</p></noscript>
 </main>
+</div>
 <footer>Bilder: <a href="https://pixabay.com/de/">Pixabay</a> · KI-generiert mit Gemini</footer>
 <script>
 const B=@@B@@;
@@ -146,7 +176,9 @@ const F=@@F@@;
 const STERN='@@STERN@@';
 (function(){
 const $=function(s){return document.querySelector(s)};
-const raster=$('#raster'),titel=$('#titel'),leer=$('#leer'),q=$('#q'),nav=$('#kat'),favknopf=$('#favknopf'),favzahl=$('#favzahl'),farben=$('#farben');
+const raster=$('#raster'),titel=$('#titel'),leer=$('#leer'),q=$('#q'),nav=$('#kat'),favknopf=$('#favknopf'),favzahl=$('#favzahl'),farben=$('#farben'),menue=$('#menue'),menuewort=$('#menuewort'),schleier=$('#schleier'),kopfleiste=$('header');
+function hoehe(){document.documentElement.style.setProperty('--kopf',kopfleiste.offsetHeight+'px')}
+function auf(an){document.body.classList.toggle('offen',an);menue.setAttribute('aria-expanded',an?'true':'false')}
 const lager={
  lies:function(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
  schreib:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -183,14 +215,28 @@ function zeigen(){
   if(B[id].f)design=true;frag.appendChild(kachel(id))});
  raster.textContent='';raster.appendChild(frag);
  titel.textContent=kopf;leer.textContent=hinweis;leer.hidden=!hinweis;farben.hidden=!design;
- nav.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-current',modus==='kat'&&b.dataset.k===kat?'true':'false')});
+ nav.querySelectorAll('button[data-k]').forEach(function(b){b.setAttribute('aria-current',modus==='kat'&&b.dataset.k===kat?'true':'false')});
+ const alt=nav.querySelector('.unter');if(alt)alt.remove();
+ const teile=modus==='kat'?ids.filter(function(id){return id.charAt(0)==='#'}):[];
+ if(teile.length){const u=document.createElement('div');u.className='unter';
+  teile.forEach(function(id,i){const b=document.createElement('button');b.type='button';b.dataset.h=i;b.textContent=id.slice(1);u.appendChild(b)});
+  nav.querySelector('button[data-k="'+kat+'"]').after(u)}
+ menuewort.textContent=modus==='kat'?kopf:'Kategorien';
  favknopf.setAttribute('aria-pressed',modus==='fav'?'true':'false');
  farben.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===farbe?'true':'false')});
  favzahl.textContent=fav.size?String(fav.size):''}
 function merken(){try{history.replaceState(null,'','#'+(sicht==='fav'?'favoriten':kat))}catch(e){}}
 
-nav.addEventListener('click',function(e){const b=e.target.closest('button[data-k]');if(!b)return;
- kat=b.dataset.k;sicht='kat';q.value='';lager.schreib('sticker-reiter',kat);merken();zeigen();window.scrollTo(0,0)});
+nav.addEventListener('click',function(e){
+ const h=e.target.closest('button[data-h]');
+ if(h){auf(false);const z=raster.querySelectorAll('h2')[Number(h.dataset.h)];if(z)z.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const b=e.target.closest('button[data-k]');if(!b)return;
+ kat=b.dataset.k;sicht='kat';q.value='';lager.schreib('sticker-reiter',kat);merken();auf(false);zeigen();window.scrollTo(0,0)});
+menue.addEventListener('click',function(){auf(!document.body.classList.contains('offen'))});
+schleier.addEventListener('click',function(){auf(false)});
+$('#zu').addEventListener('click',function(){auf(false);menue.focus()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')auf(false)});
+window.addEventListener('resize',hoehe);
 favknopf.addEventListener('click',function(){sicht=(sicht==='fav'&&!q.value.trim())?'kat':'fav';q.value='';merken();zeigen();window.scrollTo(0,0)});
 q.addEventListener('input',zeigen);
 raster.addEventListener('click',function(e){const st=e.target.closest('.stern');if(!st)return;
@@ -201,7 +247,7 @@ farben.addEventListener('click',function(e){const b=e.target.closest('button[dat
  farbe=b.dataset.f;lager.schreib('sticker-farbe',farbe);
  raster.querySelectorAll('img[data-f]').forEach(function(img){img.src=quelle(B[img.closest('figure').dataset.id])});
  farben.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f===farbe?'true':'false')})});
-zeigen();
+zeigen();hoehe();
 })();
 </script>
 </body>
