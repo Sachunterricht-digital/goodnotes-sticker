@@ -1,0 +1,21 @@
+Stickerbögen für den Reiter Unterricht, erzeugt am 05.12.2026 im Gemini-Web (ein frischer Chat je Bogen).
+
+RAHMEN (vor und nach den Panels gleich lassen, damit der Stil ein Set bleibt):
+Generate a single image: nine different hand-drawn classroom icon stickers arranged in a clean 3x3 grid on a plain pure white background, generous white space between the motifs, no motif touches another or the image edge. Style: flat hand-drawn doodle sticker illustration, each motif has a white die-cut sticker border fully enclosed by a clear continuous thin dark charcoal outline, simple shapes, no gradients, no shading, no texture, no drop shadows, friendly and calm, not overly cute. Colors: a limited muted palette of teal petrol blue, dusty rose, ochre gold, forest green, deep red and cream; alternate the main color from motif to motif so the sheet looks varied but calm, each motif uses at most two colors plus cream. Panel 1: ... Panel 9: ... The objects must NOT have faces, no eyes, no mouths on any object. No background elements, no floor line, no frames or boxes around the panels, no grid lines, no text, no letters, no digits, no watermark, aspect ratio 1:1
+
+Kinder brauchen den Zusatz: Every child has a clearly drawn face with two eyes and a mouth, no blank or empty faces.
+Zahlen und Buchstaben: Zeile für Zeile ansagen, welches Zeichen in welchem Panel steht, und "no text" durch "no other text" ersetzen.
+
+BÖGEN (Datei in roh/, Startnummer, Motive in Lesereihenfolge):
+u1a  1  lesen schreiben hoeren sprechen malen schneiden kleben ankreuzen verbinden
+u1b 10  einkreisen unterstreichen markieren ansehen radieren messen rechnen wuerfeln singen
+u2  19  einzelarbeit partnerarbeit gruppenarbeit sitzkreis leise fluestern melden lautstaerke tafel
+u3a 28  zahl-1 bis zahl-9
+u3b 37  zahl-10 buchstabe-a bis buchstabe-d haken stern-1 stern-2 stern-3
+u4  46  achtung frage idee merke nachdenken lupe stopp ziel schluessel
+u5a 55  smiley-gut smiley-mittel smiley-schlecht daumen-hoch daumen-runter ampel medaille pokal applaus
+u5b 64  hausaufgabe uhr sanduhr heft buch tablet schultasche kalender pause
+
+SCHNEIDEN:
+python3 werkzeug/schneiden.py roh/u1a.jpeg unterricht 1 3 lesen schreiben ...
+Motiv mit offener Stanzlinie (war nur 03-hoeren): nachstanzen() aus schneiden.py

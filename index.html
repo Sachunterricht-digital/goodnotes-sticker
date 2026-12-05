@@ -12,26 +12,31 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#ffffff;color:var(--tinte);font-family:"Sniglet",sans-serif}
 input[name=reiter]{position:absolute;opacity:0;pointer-events:none}
-nav{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:10px;padding:12px 16px;background:#ffffff;border-bottom:2px solid var(--tinte)}
+nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;padding:12px 16px;background:#ffffff;border-bottom:2px solid var(--tinte)}
 nav label{padding:7px 22px 8px;border:2px dashed var(--zweit);border-radius:999px;font-size:20px;line-height:1.2;color:var(--akzent);cursor:pointer}
-#r-weihnachten:checked~nav label[for=r-weihnachten],#r-schmuck:checked~nav label[for=r-schmuck]{border:2px solid var(--akzent);background:var(--akzent);color:#ffffff}
+#r-weihnachten:checked~nav label[for=r-weihnachten],#r-schmuck:checked~nav label[for=r-schmuck],#r-unterricht:checked~nav label[for=r-unterricht]{border:2px solid var(--akzent);background:var(--akzent);color:#ffffff}
 input[name=reiter]:focus-visible~nav label{outline-offset:3px}
-#r-weihnachten:focus-visible~nav label[for=r-weihnachten],#r-schmuck:focus-visible~nav label[for=r-schmuck]{outline:3px solid var(--tinte)}
+#r-weihnachten:focus-visible~nav label[for=r-weihnachten],#r-schmuck:focus-visible~nav label[for=r-schmuck],#r-unterricht:focus-visible~nav label[for=r-unterricht]{outline:3px solid var(--tinte)}
 main section{display:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:16px;max-width:1100px;margin:0 auto}
-#r-weihnachten:checked~main #weihnachten,#r-schmuck:checked~main #schmuck{display:grid}
+#r-weihnachten:checked~main #weihnachten,#r-schmuck:checked~main #schmuck,#r-unterricht:checked~main #unterricht{display:grid}
+h2{grid-column:1/-1;justify-self:start;margin:10px 0 0;padding:0 14px 3px 0;border-bottom:2px dotted var(--zweit);font-weight:400;font-size:20px;line-height:1.2;color:var(--zweit)}
+h2:first-child{margin-top:0}
 figure{margin:0;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:12px;border:1px solid #cfd6da;border-radius:10px;
 background-color:#ffffff;background-image:linear-gradient(45deg,#e3e9ec 25%,transparent 25%,transparent 75%,#e3e9ec 75%),linear-gradient(45deg,#e3e9ec 25%,transparent 25%,transparent 75%,#e3e9ec 75%);background-size:20px 20px;background-position:0 0,10px 10px}
 figure img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;-webkit-user-drag:element;-webkit-touch-callout:default}
 footer{padding:10px 16px 28px;text-align:center;font-size:14px;color:#4a5765}
 footer a{color:inherit}
+@media (max-width:540px){nav{gap:6px;padding:10px 8px}nav label{padding:5px 12px 6px;font-size:16px}main section{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;padding:12px}}
 </style>
 </head>
 <body>
 <input type="radio" name="reiter" id="r-weihnachten" checked>
 <input type="radio" name="reiter" id="r-schmuck">
+<input type="radio" name="reiter" id="r-unterricht">
 <nav>
 <label for="r-weihnachten">Weihnachten</label>
 <label for="r-schmuck">Schmuckelemente</label>
+<label for="r-unterricht">Unterricht</label>
 </nav>
 <main>
 <section id="weihnachten">
@@ -111,6 +116,86 @@ footer a{color:inherit}
 <figure><img src="bilder/schmuck/49-planner-wochentage-monate-06.png" width="110" height="375" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
 <figure><img src="bilder/schmuck/50-planner-wochentage-monate-07.png" width="767" height="703" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
 <figure><img src="bilder/schmuck/51-planner-wochentage-monate-08.png" width="548" height="749" alt="Schmuckelement" loading="lazy" draggable="true"></figure>
+</section>
+<section id="unterricht">
+<h2>Arbeitsaufträge</h2>
+<figure><img src="bilder/unterricht/01-lesen.png" width="558" height="450" alt="Lesen" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/02-schreiben.png" width="478" height="531" alt="Schreiben" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/03-hoeren.png" width="411" height="453" alt="Hören" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/04-sprechen.png" width="539" height="473" alt="Sprechen" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/05-malen.png" width="481" height="556" alt="Malen" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/06-schneiden.png" width="485" height="558" alt="Ausschneiden" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/07-kleben.png" width="455" height="547" alt="Kleben" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/08-ankreuzen.png" width="413" height="414" alt="Ankreuzen" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/09-verbinden.png" width="520" height="445" alt="Verbinden" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/10-einkreisen.png" width="527" height="307" alt="Einkreisen" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/11-unterstreichen.png" width="412" height="469" alt="Unterstreichen" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/12-markieren.png" width="532" height="484" alt="Markieren" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/13-ansehen.png" width="486" height="300" alt="Ansehen" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/14-radieren.png" width="480" height="433" alt="Radieren" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/15-messen.png" width="533" height="498" alt="Messen" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/16-rechnen.png" width="465" height="461" alt="Rechnen" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/17-wuerfeln.png" width="440" height="455" alt="Würfeln" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/18-singen.png" width="413" height="458" alt="Singen" loading="lazy" draggable="true"></figure>
+<h2>Sozialform und Lautstärke</h2>
+<figure><img src="bilder/unterricht/19-einzelarbeit.png" width="378" height="486" alt="Einzelarbeit" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/20-partnerarbeit.png" width="535" height="377" alt="Partnerarbeit" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/21-gruppenarbeit.png" width="560" height="421" alt="Gruppenarbeit" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/22-sitzkreis.png" width="542" height="465" alt="Sitzkreis" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/23-leise.png" width="416" height="544" alt="Leise sein" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/24-fluestern.png" width="561" height="344" alt="Flüstern" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/25-melden.png" width="252" height="502" alt="Melden" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/26-lautstaerke.png" width="482" height="371" alt="Lautstärke" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/27-tafel.png" width="500" height="456" alt="Tafel" loading="lazy" draggable="true"></figure>
+<h2>Zahlen und Ordnung</h2>
+<figure><img src="bilder/unterricht/28-zahl-1.png" width="580" height="570" alt="Zahl 1" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/29-zahl-2.png" width="579" height="570" alt="Zahl 2" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/30-zahl-3.png" width="579" height="570" alt="Zahl 3" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/31-zahl-4.png" width="578" height="569" alt="Zahl 4" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/32-zahl-5.png" width="578" height="569" alt="Zahl 5" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/33-zahl-6.png" width="579" height="569" alt="Zahl 6" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/34-zahl-7.png" width="580" height="576" alt="Zahl 7" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/35-zahl-8.png" width="580" height="576" alt="Zahl 8" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/36-zahl-9.png" width="580" height="576" alt="Zahl 9" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/37-zahl-10.png" width="549" height="548" alt="Zahl 10" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/38-buchstabe-a.png" width="532" height="540" alt="Buchstabe a" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/39-buchstabe-b.png" width="533" height="540" alt="Buchstabe b" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/40-buchstabe-c.png" width="534" height="539" alt="Buchstabe c" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/41-buchstabe-d.png" width="534" height="539" alt="Buchstabe d" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/42-haken.png" width="548" height="552" alt="Haken" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/43-stern-1.png" width="482" height="473" alt="Ein Stern" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/44-stern-2.png" width="562" height="306" alt="Zwei Sterne" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/45-stern-3.png" width="608" height="270" alt="Drei Sterne" loading="lazy" draggable="true"></figure>
+<h2>Signale</h2>
+<figure><img src="bilder/unterricht/46-achtung.png" width="516" height="468" alt="Achtung" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/47-frage.png" width="494" height="498" alt="Frage" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/48-idee.png" width="366" height="520" alt="Idee" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/49-merke.png" width="312" height="528" alt="Merke" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/50-nachdenken.png" width="554" height="504" alt="Nachdenken" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/51-lupe.png" width="476" height="542" alt="Lupe" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/52-stopp.png" width="499" height="497" alt="Stopp" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/53-ziel.png" width="555" height="542" alt="Ziel" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/54-schluessel.png" width="447" height="492" alt="Schlüssel" loading="lazy" draggable="true"></figure>
+<h2>Rückmeldung</h2>
+<figure><img src="bilder/unterricht/55-smiley-gut.png" width="500" height="497" alt="Smiley fröhlich" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/56-smiley-mittel.png" width="501" height="497" alt="Smiley neutral" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/57-smiley-schlecht.png" width="501" height="497" alt="Smiley traurig" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/58-daumen-hoch.png" width="472" height="435" alt="Daumen hoch" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/59-daumen-runter.png" width="477" height="437" alt="Daumen runter" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/60-ampel.png" width="380" height="488" alt="Ampel" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/61-medaille.png" width="420" height="487" alt="Medaille" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/62-pokal.png" width="504" height="480" alt="Pokal" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/63-applaus.png" width="437" height="503" alt="Applaus" loading="lazy" draggable="true"></figure>
+<h2>Organisation</h2>
+<figure><img src="bilder/unterricht/64-hausaufgabe.png" width="463" height="457" alt="Hausaufgabe" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/65-uhr.png" width="489" height="491" alt="Uhr" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/66-sanduhr.png" width="331" height="500" alt="Sanduhr" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/67-heft.png" width="431" height="519" alt="Heft" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/68-buch.png" width="432" height="517" alt="Buch" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/69-tablet.png" width="460" height="502" alt="Tablet" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/70-schultasche.png" width="462" height="516" alt="Schultasche" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/71-kalender.png" width="452" height="479" alt="Kalender" loading="lazy" draggable="true"></figure>
+<figure><img src="bilder/unterricht/72-pause.png" width="421" height="477" alt="Pause" loading="lazy" draggable="true"></figure>
 </section>
 </main>
 <footer>Bilder: <a href="https://pixabay.com/de/">Pixabay</a> · KI-generiert mit Gemini</footer>
