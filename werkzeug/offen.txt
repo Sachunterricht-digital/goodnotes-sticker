@@ -1,70 +1,8 @@
-Offene Gemini-Bögen. Limit am 05.12.2026 um 09:22 erreicht, Reset laut Gemini 13:36 Uhr.
+Offene Gemini-Bögen. Stand 05.12.2026, 13:58 Uhr: 14 von 15 Bögen erzeugt, geschnitten und eingebaut, dann Limit. Reset laut Gemini 18:36 Uhr.
 Rahmenprompt aus prompts.txt nehmen, nur die neun Panels tauschen. Ein frischer Chat je Bogen.
 Download einzeln aus ~/Downloads abholen (Zeit und Größe prüfen, mv -n), Ziel roh/<datei>.jpeg.
 Schneiden: python3 werkzeug/schneiden.py roh/<datei>.jpeg <ordner> <start> 3 <namen>
 Titel und Stichwörter aller Namen stehen schon in daten.py. Erledigte Bögen hier streichen.
-Reihenfolge = Wichtigkeit (Ansage Thomas: Sport fehlt, Sachunterricht-Themen je um die 10).
-
-sport1 | sport | 1 | fussball basketball springseil turnschuhe pfeife stoppuhr reifen federball trinkflasche
- a soccer ball | a basketball | a skipping rope | a pair of sports shoes | a referee whistle | a stopwatch |
- a hula hoop | a badminton racket with a shuttlecock | a drinking bottle
-
-sport2 | sport | 10 | schwimmbrille huetchen sporttasche tischtennis trikot turnmatte tor frisbee fahrradhelm
- a pair of swimming goggles | a training cone | a gym bag | a table tennis bat with a ball | a sports jersey without number |
- a rolled-up gym mat | a small soccer goal with net | a frisbee | a bicycle helmet
-
-s-tiere | sachunterricht | 37 | katze hund goldfisch frosch schnecke eichhoernchen kuh pferd eule
- a sitting cat | a dog | a goldfish | a frog | a snail | a squirrel with a nut | a cow | a horse | an owl
- Zusatz: every animal has a simple friendly face with eyes
-
-s-natur | sachunterricht | 46 | blume sonnenblume tanne berg teich mond lagerfeuer steine wolke
- a daisy flower with stem | a sunflower | a fir tree | a mountain with a snow cap | a small pond with reeds |
- a crescent moon with two stars | a campfire | a small pile of stones | a single cloud
-
-s-familie | sachunterricht | 19 | familie grosseltern baby eltern-kind wohnhaus stammbaum esstisch bett geburtstagskuchen
- a family of two adults and two children as simple head-and-shoulders figures | a grandmother and a grandfather as simple head-and-shoulders figures |
- a baby in a romper | a parent holding a child's hand, full figures | a family house with a small garden |
- a family tree with empty round frames | a dining table with four chairs | a bed with pillow and blanket | a birthday cake with candles
- Zusatz: every person has a clearly drawn face with two eyes and a mouth, no blank faces
-
-s-essen | sachunterricht | 28 | brot kaese karotte banane milch ei teller tomate brotdose
- a loaf of bread | a wedge of cheese | a carrot | a banana | a glass of milk | an egg in an egg cup |
- a plate with knife and fork | a tomato | an open lunch box with a sandwich
-
-s-medien | sachunterricht | 55 | smartphone laptop fernseher radio fotoapparat controller wlan abspielen email
- a smartphone with a blank screen | a laptop with a blank screen | a television with a blank screen | a radio |
- a photo camera | a game controller | a wifi symbol with three arcs | a rounded square with a play triangle | an envelope with an at-sign badge
- Zusatz: no text except the single at-sign
-
-s-technik | sachunterricht | 64 | zahnraeder hammer schraubenzieher schraubenschluessel stecker roboter windrad taschenlampe spielzeugauto
- two interlocking gear wheels | a hammer | a screwdriver | a wrench | an electric plug with cable |
- a small friendly robot with a simple face | a wind turbine | a flashlight with a light beam | a toy car
-
-f-kunst2 | kunst | 10 | farbroller farbkreis origami wolle klebeband spitzer zeichenblock tonvase stempel
- a paint roller | a color wheel with six muted segments | an origami paper crane | a ball of wool with a loose thread |
- a roll of adhesive tape | a pencil sharpener with a curl of shavings | a spiral-bound sketch pad with a blank page |
- a handmade clay vase | a rubber stamp next to an ink pad
-
-f-musik2 | musik | 10 | trompete geige tamburin metronom notenstaender becken klanghoelzer schellen notenzeile
- a trumpet | a violin with its bow | a tambourine | a metronome | a music stand holding a sheet with plain staff lines |
- a pair of cymbals | two wooden rhythm sticks | a strap with jingle bells | a short strip of five staff lines with three notes
-
-j-winter2 | winter | 20 | rakete handschuhe wollmuetze schlittschuhe schneekugel iglu pinguin schal kleeblatt
- a small firework rocket | a pair of mittens | a knitted hat with pompom | a pair of ice skates | a snow globe |
- an igloo | a penguin with a simple friendly face | a knitted scarf | a four-leaf clover
-
-j-fruehling | fruehling | 1 | tulpe osterei hase kueken regenschirm regenwolke biene nest bluetenzweig
- a tulip | a painted Easter egg | a rabbit with a simple friendly face | a chick with a simple friendly face | an umbrella |
- a rain cloud with drops | a bee with one simple eye | a bird nest with three eggs | a cherry blossom twig
-
-j-herbst | herbst | 1 | ahornblatt eichel kastanie kuerbis pilz drachen igel gummistiefel laterne
- a maple leaf | an acorn | a chestnut in its open husk | a pumpkin | a mushroom | a kite with a tail |
- a hedgehog with a simple friendly face | a pair of rubber boots | a paper lantern on a stick
-
-j-sommer | sommer | 1 | sonne eis sonnenbrille wasserball melone flipflops sandburg schwimmring muschel
- a sun | an ice cream cone | a pair of sunglasses | a beach ball | a slice of watermelon | a pair of flip-flops |
- a sandcastle with a small flag | a swim ring | a seashell
- Hinweis: Die alten Sommer-Bilder mit Hintergrund liegen ab Nummer 41
 
 f-ethik2 | ethik | 10 | wurzelbaum wegweiser bruecke spiegel gerechtigkeit frieden leuchtturm welt-herz schutzschirm
  a tree with visible deep roots | a signpost with two blank arrows | a small arched bridge | a hand mirror |

@@ -31,3 +31,21 @@ Neue Motive brauchen einen Eintrag in daten.py (META), sonst fehlen Titel und St
 SCHNEIDEN:
 python3 werkzeug/schneiden.py roh/u1a.jpeg unterricht 1 3 lesen schreiben ...
 Motiv mit offener Stanzlinie (war nur 03-hoeren): nachstanzen() aus schneiden.py
+
+BÖGEN vom 05.12.2026, zweite Runde (Rahmen mit "icon stickers" statt "classroom icon stickers"):
+sport1       sport 1           fussball basketball springseil turnschuhe pfeife stoppuhr reifen federball trinkflasche
+sport2       sport 10          schwimmbrille huetchen sporttasche tischtennis trikot turnmatte tor frisbee fahrradhelm
+s-tiere      sachunterricht 37 katze hund goldfisch frosch schnecke eichhoernchen kuh pferd eule
+s-natur      sachunterricht 46 blume sonnenblume tanne berg teich mond lagerfeuer steine wolke
+s-familie    sachunterricht 19 familie grosseltern baby eltern-kind wohnhaus stammbaum esstisch bett geburtstagskuchen
+s-essen      sachunterricht 28 brot kaese karotte banane milch ei teller tomate brotdose
+s-medien     sachunterricht 55 smartphone laptop fernseher radio fotoapparat controller wlan abspielen email
+s-technik    sachunterricht 64 zahnraeder hammer schraubenzieher schraubenschluessel stecker roboter windrad taschenlampe spielzeugauto
+f-kunst2     kunst 10          farbroller farbkreis origami wolle klebeband spitzer zeichenblock tonvase stempel
+f-musik2     musik 10          trompete geige tamburin metronom notenstaender becken klanghoelzer schellen notenzeile
+j-winter2    winter 20         rakete handschuhe wollmuetze schlittschuhe schneekugel iglu pinguin schal kleeblatt
+j-fruehling  fruehling 1       tulpe osterei hase kueken regenschirm regenwolke biene nest bluetenzweig
+j-herbst     herbst 1          ahornblatt eichel kastanie kuerbis pilz drachen igel gummistiefel laterne
+j-sommer     sommer 1          sonne eis sonnenbrille wasserball melone flipflops sandburg schwimmring muschel
+Bei Tieren und Figuren den Satz "must NOT have faces" ersetzen: "Only the <Tier> has a face, all other objects must NOT have faces".
+Das Milchglas kam ohne dunkle Linie, nachgestanzt mit neu_stanzen.

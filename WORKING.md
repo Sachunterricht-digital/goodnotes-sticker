@@ -2,16 +2,16 @@ Sticker-Galerie für die GoodNotes-SchiLf. Reiter für Jahreszeiten, Fächer, Al
 
 ==**Stand 05.12.2026, Umbau nach den Ansagen von Thomas**==
 
-- **Fertig, lokal:** 264 Motive in dreizehn Reitern. Jahreszeiten (Winter mit allen Weihnachtsmotiven, Sommer mit 25 alten Pixabay-Bildern), Fächer (Mathe, Deutsch, Sachunterricht, Ethik, Religion, Kunst, Musik, Sport), Mehr (Allgemein, Schmuckelemente, Designelemente)
+- ==**Fertig, lokal (05.12., 14 Uhr):**== 390 Motive in fünfzehn Reitern, davon 126 neu und noch nicht gepusht. Jahreszeiten (Winter 32, Frühling 9, Sommer 9 neue plus 25 alte Pixabay-Bilder, Herbst 9), Fächer (Mathe, Deutsch, Sachunterricht 83, Ethik, Religion, Kunst 24, Musik 24, Sport 23), Mehr (Allgemein, Schmuckelemente, Designelemente)
 - **Suche:** Feld oben mit Vorschlägen, prüft Wortanfänge in Titel und Stichwörtern (`daten.py`, `META` und `WORTTEILE`)
 - **Favoriten:** Stern an jeder Kachel, Bereich „Meine Favoriten“, gespeichert im Browser (`localStorage`), kein Login
 - **Designelemente:** zwölf blasse Bildanker nach dem Designkatalog (Abschnitt A), sechs Farben per Klick, gezeichnet von `werkzeug/design.py`
 - **Doppelt zeigen:** Ein Motiv liegt in einem Ordner und erscheint über `ZUSATZ` in `daten.py` in weiteren Reitern
-- **Offen, Gemini-Limit:** 15 Bögen in `werkzeug/offen.txt`, in dieser Reihenfolge: Sport (zwei Bögen, Ansage Thomas 05.12.), Sachunterricht-Themen Tiere, Natur, Familie, Essen, Medien, Technik (je um die 10), dann Kunst 2, Musik 2, Winter mit Neujahr, Frühling, Herbst, Sommer im gleichen Look, Ethik 2. Titel und Stichwörter stehen schon in `daten.py`. Ein Wächter in der Session läuft um 13:43 Uhr an
+- ==**Offen, Gemini-Limit:**== nur noch Ethik 2 in `werkzeug/offen.txt`, Reset 18:36 Uhr. Gemini schafft rund 14 Bögen je Fenster
 - **Sachunterricht:** feste Abschnitte über `ABSCHNITTE` in `daten.py`, der Rest steht unter „Weiteres“
 - **Offen, Thomas:** Ziehen am iPad testen
 - **Eduki:** Angebot und Nachtrag zum neuen Stand gingen an die Session „Eduki“
-- ==**Live seit 05.12.:**== Umbau gepusht (1484cfa), alle 324 Bilddateien geprüft, Drehbuch-Board nachgezogen (Version 4). Die 15 Bögen aus `werkzeug/offen.txt` fehlen noch
+- **Live seit 05.12.:** Umbau gepusht (1484cfa), 264 Motive, Drehbuch-Board nachgezogen (Version 4). Die zweite Runde mit 126 Motiven wartet auf Thomas' „push“, danach Zahlen im Drehbuch nachziehen
 
 - **Live:** https://sachunterricht-digital.github.io/goodnotes-sticker/
 - **Bauen:** `python3 bauen.py` schreibt `index.html` aus allen Ordnern in `bilder/`, Reihenfolge nach Dateiname. Reiter, Titel, Stichwörter und Zwischenüberschriften stehen in `daten.py`
