@@ -7,8 +7,8 @@ ALT = {'weihnachtsmann':'Weihnachtsmann','kugel':'Christbaumkugel','tannenbaum':
  'stern':'Stern','geschenk':'Geschenk','kerze':'Kerze','zuckerstange':'Zuckerstange','schneeflocke':'Schneeflocke',
  'glocke':'Glocke','muetze':'Nikolausmütze','rentier':'Rentier','schneemann':'Schneemann','lebkuchenmann':'Lebkuchenmann',
  'engel':'Engel','strumpf':'Weihnachtsstrumpf','stechpalme':'Stechpalme','kakao':'Tasse Kakao','schlitten':'Schlitten',
- 'szene-dorf':'Verschneites Dorf','szene-wohnzimmer':'Wohnzimmer mit Tannenbaum','szene-markt':'Weihnachtsmarkt',
- 'szene-winterwald':'Schneemann im Winterwald','banner-weihnachten':'Banner Weihnachten','banner-leer':'Banner leer'}
+ 'elemente-kugeln':'Drei Christbaumkugeln am Tannenzweig mit Stern und Schleife','elemente-baum':'Tannenbaum mit vier Geschenken und Zuckerstange',
+ 'elemente-schnee':'Schneemann, Schlitten, Tanne und Rentier','elemente-advent':'Lebkuchenhaus, Kerze, Kakao, Sternplätzchen und Stechpalme','banner-weihnachten':'Banner Weihnachten','banner-leer':'Banner leer'}
 
 def kacheln(ordner):
     out = []
