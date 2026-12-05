@@ -9,9 +9,9 @@ Sticker-Galerie für die GoodNotes-SchiLf. Reiter für Jahreszeiten, Fächer, Al
 - **Doppelt zeigen:** Ein Motiv liegt in einem Ordner und erscheint über `ZUSATZ` in `daten.py` in weiteren Reitern
 - **Offen, Gemini-Limit:** 15 Bögen in `werkzeug/offen.txt`, in dieser Reihenfolge: Sport (zwei Bögen, Ansage Thomas 05.12.), Sachunterricht-Themen Tiere, Natur, Familie, Essen, Medien, Technik (je um die 10), dann Kunst 2, Musik 2, Winter mit Neujahr, Frühling, Herbst, Sommer im gleichen Look, Ethik 2. Titel und Stichwörter stehen schon in `daten.py`. Ein Wächter in der Session läuft um 13:43 Uhr an
 - **Sachunterricht:** feste Abschnitte über `ABSCHNITTE` in `daten.py`, der Rest steht unter „Weiteres“
-- **Offen, Thomas:** Vorschau ansehen, dann „push“. Ziehen am iPad testen
+- **Offen, Thomas:** Ziehen am iPad testen
 - **Eduki:** Angebot und Nachtrag zum neuen Stand gingen an die Session „Eduki“
-- **Nach dem Push:** Drehbuch-Board nachziehen (`~/goodnotes-schilf/whiteboard/drehbuch.py`: Reiter heißt Winter statt Weihnachten, neue Zahlen, Galeriebild)
+- ==**Live seit 05.12.:**== Umbau gepusht (1484cfa), alle 324 Bilddateien geprüft, Drehbuch-Board nachgezogen (Version 4). Die 15 Bögen aus `werkzeug/offen.txt` fehlen noch
 
 - **Live:** https://sachunterricht-digital.github.io/goodnotes-sticker/
 - **Bauen:** `python3 bauen.py` schreibt `index.html` aus allen Ordnern in `bilder/`, Reihenfolge nach Dateiname. Reiter, Titel, Stichwörter und Zwischenüberschriften stehen in `daten.py`
