@@ -1,9 +1,5 @@
-Offene Gemini-Bögen. Stand 05.12.2026, 13:58 Uhr: 14 von 15 Bögen erzeugt, geschnitten und eingebaut, dann Limit. Reset laut Gemini 18:36 Uhr.
+Offene Gemini-Bögen. Stand 05.12.2026, 18:50 Uhr: keine. Alle 15 Bögen der zweiten Runde sind erzeugt, geschnitten und eingebaut.
+Neue Bögen hier eintragen: <datei> | <ordner> | <startnummer> | <namen>, darunter die neun Panels auf Englisch.
 Rahmenprompt aus prompts.txt nehmen, nur die neun Panels tauschen. Ein frischer Chat je Bogen.
 Download einzeln aus ~/Downloads abholen (Zeit und Größe prüfen, mv -n), Ziel roh/<datei>.jpeg.
 Schneiden: python3 werkzeug/schneiden.py roh/<datei>.jpeg <ordner> <start> 3 <namen>
-Titel und Stichwörter aller Namen stehen schon in daten.py. Erledigte Bögen hier streichen.
-
-f-ethik2 | ethik | 10 | wurzelbaum wegweiser bruecke spiegel gerechtigkeit frieden leuchtturm welt-herz schutzschirm
- a tree with visible deep roots | a signpost with two blank arrows | a small arched bridge | a hand mirror |
- scales of justice | a peace sign | a lighthouse | a globe with a small heart on it | an umbrella sheltering a small heart

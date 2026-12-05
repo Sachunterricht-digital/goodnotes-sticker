@@ -47,5 +47,6 @@ j-winter2    winter 20         rakete handschuhe wollmuetze schlittschuhe schnee
 j-fruehling  fruehling 1       tulpe osterei hase kueken regenschirm regenwolke biene nest bluetenzweig
 j-herbst     herbst 1          ahornblatt eichel kastanie kuerbis pilz drachen igel gummistiefel laterne
 j-sommer     sommer 1          sonne eis sonnenbrille wasserball melone flipflops sandburg schwimmring muschel
+f-ethik2     ethik 10          wurzelbaum wegweiser bruecke spiegel gerechtigkeit frieden leuchtturm welt-herz schutzschirm
 Bei Tieren und Figuren den Satz "must NOT have faces" ersetzen: "Only the <Tier> has a face, all other objects must NOT have faces".
 Das Milchglas kam ohne dunkle Linie, nachgestanzt mit neu_stanzen.
