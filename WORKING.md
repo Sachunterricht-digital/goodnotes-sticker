@@ -2,7 +2,7 @@ Sticker-Galerie für die GoodNotes-SchiLf. Reiter für Jahreszeiten, Fächer, Al
 
 ==**Stand 05.12.2026, Umbau nach den Ansagen von Thomas**==
 
-- ==**Seitennavigation, live (05.12., 22:55 Uhr):**== Kategorien links als Liste mit Anzahl und Abschnitten zum Anspringen, unter 900 px als Menü zum Aufklappen (397d6d7). Drehbuch-Board nachgezogen (Version 6). Offen: Test am iPad
+- ==**Seitennavigation, live (05.12., 22:55 Uhr):**== Kategorien links als Liste mit Anzahl und Abschnitten zum Anspringen, unter 900 px als Menü zum Aufklappen (397d6d7). Drehbuch-Board nachgezogen (Version 6). ==Am iPad getestet (Thomas, 06.12.)==
 - **Live (05.12., 22:45 Uhr):** 399 Motive in fünfzehn Kategorien, zweite Runde gepusht (a11e053). Jahreszeiten (Winter 32, Frühling 9, Sommer 9 neue plus 25 alte Pixabay-Bilder, Herbst 9), Fächer (Mathe, Deutsch, Sachunterricht 83, Ethik 28, Religion, Kunst 24, Musik 24, Sport 23), Mehr (Allgemein, Schmuckelemente, Designelemente)
 - **Suche:** Feld oben mit Vorschlägen, prüft Wortanfänge in Titel und Stichwörtern (`daten.py`, `META` und `WORTTEILE`)
 - **Favoriten:** Stern an jeder Kachel, Bereich „Meine Favoriten“, gespeichert im Browser (`localStorage`), kein Login
